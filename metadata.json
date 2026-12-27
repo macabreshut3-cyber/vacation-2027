@@ -1,0 +1,6 @@
+{
+  "name": "KSDB 대체 휴무 관리 시스템",
+  "description": "팀원 대체 휴무(소진 대휴/일반 대휴) 신청, 팀장 승인, 메일 알림 및 연간 사용/정산 관리 시스템",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

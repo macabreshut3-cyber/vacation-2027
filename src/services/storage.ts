@@ -323,7 +323,7 @@ export class StorageService {
   // 적립 = 승인된 법정공휴일/토·일요일 근무 자동 발생분 (일반 8h + 소진 4h)
   // 사용 = 승인된 대체 휴무 사용 신청분
   // 잔여 = 적립 - 사용 (마이너스 허용!)
-  static getEmployeeSummary(employeeId: string, year: number = 2026): EmployeeLeaveSummary {
+  static getEmployeeSummary(employeeId: string, year: number = 2027): EmployeeLeaveSummary {
     const holidayWorks = this.getHolidayWorks().filter(
       (w) => w.employeeId === employeeId && w.year === year
     );
@@ -397,16 +397,16 @@ export class StorageService {
     };
   }
 
-  static getTeamSummaries(year: number = 2026): EmployeeLeaveSummary[] {
+  static getTeamSummaries(year: number = 2027): EmployeeLeaveSummary[] {
     return this.getEmployees().map((m) => this.getEmployeeSummary(m.id, year));
   }
 
   // Legacy-compatible balance methods
-  static getBalances(year: number = 2026): LeaveBalance[] {
+  static getBalances(year: number = 2027): LeaveBalance[] {
     return this.getTeamSummaries(year);
   }
 
-  static getEmployeeBalance(employeeId: string, year: number = 2026): LeaveBalance {
+  static getEmployeeBalance(employeeId: string, year: number = 2027): LeaveBalance {
     return this.getEmployeeSummary(employeeId, year);
   }
 

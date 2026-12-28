@@ -38,12 +38,11 @@ export const MonthlyLeaveCalendar: React.FC<Props> = ({
   onSelectEmployee,
   onRequestLeaveClick,
 }) => {
-  // Current calendar base date (Year & Month)
-  // Default to today or October 2026
+  // Default to current month if in selected year, otherwise January of selected year
   const [baseDate, setBaseDate] = useState(() => {
     const now = new Date();
-    // Default to the current year and month
-    return new Date(currentYear, now.getMonth(), 1);
+    const initialMonth = now.getFullYear() === currentYear ? now.getMonth() : 0;
+    return new Date(currentYear, initialMonth, 1);
   });
 
   useEffect(() => {
@@ -77,7 +76,8 @@ export const MonthlyLeaveCalendar: React.FC<Props> = ({
 
   const handleResetToToday = () => {
     const now = new Date();
-    setBaseDate(new Date(currentYear, now.getMonth(), 1));
+    const targetMonth = now.getFullYear() === currentYear ? now.getMonth() : 0;
+    setBaseDate(new Date(currentYear, targetMonth, 1));
   };
 
   // Helper to format date YYYY-MM-DD

@@ -18,7 +18,7 @@ import { StorageService } from './services/storage';
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<AppTab>('CALENDAR');
-  const [currentYear, setCurrentYear] = useState<number>(2026);
+  const [currentYear, setCurrentYear] = useState<number>(2027);
   const [showGuideModal, setShowGuideModal] = useState<boolean>(false);
   const [showAdminAuthModal, setShowAdminAuthModal] = useState<boolean>(false);
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(false);

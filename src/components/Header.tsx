@@ -103,9 +103,9 @@ export const Header: React.FC<Props> = ({
                 onChange={(e) => onChangeYear(Number(e.target.value))}
                 className="bg-transparent text-slate-900 font-bold focus:outline-none cursor-pointer"
               >
-                <option value={2026}>2026년도</option>
-                <option value={2025}>2025년도</option>
                 <option value={2027}>2027년도</option>
+                <option value={2028}>2028년도</option>
+                <option value={2029}>2029년도</option>
               </select>
             </div>
 

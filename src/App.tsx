@@ -118,7 +118,7 @@ export default function App() {
           </div>
         )}
 
-        {/* HOLIDAY / SATURDAY WORK REGISTRATION */}
+        {/* HOLIDAY / WEEKEND WORK REGISTRATION */}
         {currentTab === 'HOLIDAY_WORK' && (
           <HolidayWorkForm
             key={`holiday-work-${refreshTrigger}`}
@@ -202,7 +202,7 @@ export default function App() {
             <span className="text-slate-300">|</span>
             <span>대체 휴무 관리 시스템</span>
             <span className="text-slate-300">|</span>
-            <span>휴일·토요일 근무 자동 적립(일반 1일+소진 0.5일) 및 누적·차감 관리</span>
+            <span>휴일·토·일요일 근무 자동 적립(일반 1일+소진 0.5일) 및 누적·차감 관리</span>
           </div>
 
           <div className="flex items-center gap-4 text-slate-400">

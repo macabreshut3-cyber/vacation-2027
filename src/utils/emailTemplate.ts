@@ -5,7 +5,7 @@
 
 import { HolidayWorkRecord, LeaderAlert, LeaveRequest } from '../types/leave';
 import { TEAM_LEADER } from '../data/team';
-import { formatHoursAndDays } from './leaveHelpers';
+import { formatHoursAndDays, getHolidayWorkDayLabel } from './leaveHelpers';
 
 export interface EmailPayload {
   to: string;
@@ -29,8 +29,8 @@ export function getLeaveTypeSubtext(req: LeaveRequest): string {
     return `※ 복합 대휴: 소진 대휴 ${req.exhaustHours || 0}시간(소멸형) 및 일반 대휴 ${req.generalHours || 0}시간(잔여관리형)을 함께 사용합니다.`;
   }
   return req.leaveType === 'EXHAUST'
-    ? '※ 소진 대휴: 법정공휴일/토요일 근무 시 0.5일(4시간) 자동 적립, 연말(12/31) 미사용 시 소멸됩니다.'
-    : '※ 일반 대휴: 법정공휴일/토요일 근무 시 1일(8시간) 자동 적립, 사용 시 차감 관리됩니다.';
+    ? '※ 소진 대휴: 법정공휴일/토·일요일 근무 시 0.5일(4시간) 자동 적립, 연말(12/31) 미사용 시 소멸됩니다.'
+    : '※ 일반 대휴: 법정공휴일/토·일요일 근무 시 1일(8시간) 자동 적립, 사용 시 차감 관리됩니다.';
 }
 
 export function generateRequestEmailToLeader(req: LeaveRequest): EmailPayload {
@@ -314,21 +314,16 @@ KSDB IT 운영팀
 }
 
 export function generateHolidayWorkEmailToLeader(record: HolidayWorkRecord): EmailPayload {
-  const dayLabel =
-    record.dayType === 'HOLIDAY_SATURDAY'
-      ? `${record.holidayName || '법정공휴일'} (토요일)`
-      : record.dayType === 'HOLIDAY'
-      ? `${record.holidayName || '법정공휴일'}`
-      : '토요일 근무';
+  const dayLabel = getHolidayWorkDayLabel(record);
 
   const subject = `[휴일근무 적립 요청] ${record.employeeName} ${record.employeeRole} - ${record.workDate} (${dayLabel})`;
 
   const bodyText = `
 안녕하세요 ${TEAM_LEADER.name} 팀장님,
 
-${record.employeeName} ${record.employeeRole}(사번: ${record.employeeId})님의 휴일/토요일 근무 적립 요청이 등록되었습니다.
+${record.employeeName} ${record.employeeRole}(사번: ${record.employeeId})님의 휴일/토·일요일 근무 적립 요청이 등록되었습니다.
 
-[휴일/토요일 근무 상세 정보]
+[휴일/토·일요일 근무 상세 정보]
 - 담당자: ${record.employeeName} (${record.employeeRole} / 사번: ${record.employeeId})
 - 근무일: ${record.workDate} (${dayLabel})
 - 자동 발생 예정: 일반 대휴 +${formatHoursAndDays(record.generalEarnedHours)}, 소진 대휴 +${formatHoursAndDays(record.exhaustEarnedHours)}
@@ -340,11 +335,11 @@ ${record.employeeName} ${record.employeeRole}(사번: ${record.employeeId})님�
   const bodyHtml = `
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background: #ffffff;">
   <div style="background: #065f46; padding: 18px 22px; color: #ffffff;">
-    <h2 style="margin: 0; font-size: 17px; font-weight: 700;">[KSDB] 휴일/토요일 근무 적립 요청</h2>
+    <h2 style="margin: 0; font-size: 17px; font-weight: 700;">[KSDB] 휴일/토·일요일 근무 적립 요청</h2>
     <p style="margin: 4px 0 0 0; font-size: 12px; opacity: 0.9;">팀장 승인 시 일반 대휴 1일 + 소진 대휴 0.5일이 자동 적립됩니다.</p>
   </div>
   <div style="padding: 20px 22px; color: #334155; font-size: 13px; line-height: 1.6;">
-    <p><strong>${record.employeeName} ${record.employeeRole}</strong>(사번: ${record.employeeId})님이 휴일/토요일 근무를 등록했습니다.</p>
+    <p><strong>${record.employeeName} ${record.employeeRole}</strong>(사번: ${record.employeeId})님이 휴일/토·일요일 근무를 등록했습니다.</p>
     <div style="background: #f0fdf4; border-left: 4px solid #10b981; padding: 14px; margin: 14px 0; border-radius: 4px;">
       <div><strong>근무일:</strong> ${record.workDate} (${dayLabel})</div>
       <div><strong>일반 대휴 적립:</strong> +${formatHoursAndDays(record.generalEarnedHours)}</div>
@@ -378,7 +373,7 @@ export function generateHolidayWorkApprovalEmailToEmployee(
   const bodyText = `
 안녕하세요 ${record.employeeName} ${record.employeeRole}님,
 
-등록하신 ${record.workDate} 휴일/토요일 근무 건이 [${statusKo}] 처리되었습니다.
+등록하신 ${record.workDate} 휴일/토·일요일 근무 건이 [${statusKo}] 처리되었습니다.
 ${
   isApproved
     ? `- 적립 완료: 일반 대휴 +${formatHoursAndDays(record.generalEarnedHours)}, 소진 대휴 +${formatHoursAndDays(record.exhaustEarnedHours)}`
@@ -390,7 +385,7 @@ ${
   const bodyHtml = `
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background: #ffffff;">
   <div style="background: ${isApproved ? '#059669' : '#dc2626'}; padding: 18px 22px; color: #ffffff;">
-    <h2 style="margin: 0; font-size: 17px; font-weight: 700;">[KSDB] 휴일/토요일 근무 적립 ${statusKo}</h2>
+    <h2 style="margin: 0; font-size: 17px; font-weight: 700;">[KSDB] 휴일/토·일요일 근무 적립 ${statusKo}</h2>
   </div>
   <div style="padding: 20px 22px; color: #334155; font-size: 13px; line-height: 1.6;">
     <p><strong>${record.employeeName} ${record.employeeRole}</strong>님의 <strong>${record.workDate}</strong> 근무 등록 건이 <strong>[${statusKo}]</strong> 되었습니다.</p>

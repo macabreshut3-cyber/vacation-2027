@@ -142,14 +142,14 @@ export const HolidayWorkForm: React.FC<Props> = ({
 
     if (!dateEligibility.eligible || !dateEligibility.dayType) {
       setErrorMessage(
-        '대한민국 법정공휴일 또는 토요일만 대체휴무 발생 근무일로 등록할 수 있습니다.'
+        '대한민국 법정공휴일, 토요일 또는 일요일만 대체휴무 발생 근무일로 등록할 수 있습니다.'
       );
       return;
     }
 
     if (existingDuplicate) {
       setErrorMessage(
-        `${workDate}은(는) 이미 등록된 휴일/토요일 근무 내역(${
+        `${workDate}은(는) 이미 등록된 휴일/토·일요일 근무 내역(${
           existingDuplicate.status === 'APPROVED' ? '승인 완료' : '결재 대기'
         })이 있습니다.`
       );
@@ -209,13 +209,13 @@ export const HolidayWorkForm: React.FC<Props> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-800/80 text-emerald-200 text-xs font-semibold mb-2">
               <CalendarPlus className="w-3.5 h-3.5" />
-              <span>법정공휴일 · 토요일 근무 대휴 적립 등록</span>
+              <span>법정공휴일 · 토·일요일 근무 대휴 적립 등록</span>
             </div>
             <h1 className="text-xl md:text-2xl font-bold tracking-tight">
-              휴일 / 토요일 근무 등록 (대체휴무 자동 생성)
+              휴일 / 토·일요일 근무 등록 (대체휴무 자동 생성)
             </h1>
             <p className="text-sm text-emerald-100 mt-1">
-              대한민국 법정공휴일 또는 토요일 근무 시 <strong>일반 대휴 1일(8시간)</strong>과{' '}
+              대한민국 법정공휴일, 토요일, 일요일 근무 시 <strong>일반 대휴 1일(8시간)</strong>과{' '}
               <strong>소진 대휴 0.5일(4시간)</strong>이 자동으로 적립 요청됩니다.
             </p>
           </div>
@@ -251,7 +251,7 @@ export const HolidayWorkForm: React.FC<Props> = ({
             <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <div className="text-xs space-y-0.5">
               <p className="text-sm font-bold">
-                {lastRecord.workDate} 휴일/토요일 근무가 등록되어 팀장 승인 대기 중입니다.
+                {lastRecord.workDate} 휴일/토·일요일 근무가 등록되어 팀장 승인 대기 중입니다.
               </p>
               <p className="text-emerald-800">
                 승인 완료 시 <strong>일반 대휴 +{lastRecord.generalEarnedHours}시간(1일)</strong> 및{' '}
@@ -443,22 +443,22 @@ export const HolidayWorkForm: React.FC<Props> = ({
                 </div>
               ) : (
                 <div className="text-center py-3 text-xs text-slate-500">
-                  비밀번호 인증 후 휴일/토요일 근무를 등록할 수 있습니다.
+                  비밀번호 인증 후 휴일/토·일요일 근무를 등록할 수 있습니다.
                 </div>
               )}
             </div>
           )}
         </div>
 
-        {/* Step 2: Select Holiday / Saturday Date */}
+        {/* Step 2: Select Holiday / Weekend Date */}
         <div className="p-6 border-b border-slate-200 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <label className="text-sm font-bold text-slate-900 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-emerald-600" />
-              2. 근무일 선택 (대한민국 법정공휴일 · 토요일 기준)
+              2. 근무일 선택 (대한민국 법정공휴일 · 토요일 · 일요일 기준)
             </label>
             <span className="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
-              평일 · 일요일은 자동 적립 대상 제외
+              평일(월~금)은 자동 적립 대상 제외
             </span>
           </div>
 
@@ -624,7 +624,7 @@ export const HolidayWorkForm: React.FC<Props> = ({
         isOpen={showNotifModal}
         onClose={() => setShowNotifModal(false)}
         payload={notifPayload}
-        modeText="팀장 앞 휴일/토요일 근무 적립 요청 알림 등록 완료"
+        modeText="팀장 앞 휴일/토·일요일 근무 적립 요청 알림 등록 완료"
       />
     </div>
   );

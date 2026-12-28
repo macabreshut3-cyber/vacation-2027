@@ -35,6 +35,7 @@ import {
   calculateLeaveEndTime,
   checkHolidayWorkDate,
   formatHoursAndDays,
+  getHolidayWorkDayLabel,
   getRequestHourBreakdown,
   projectNegativeBalance,
 } from '../utils/leaveHelpers';
@@ -317,7 +318,7 @@ export const MyLeaveHistory: React.FC<Props> = ({
     if (!editingHW || !activeEmployee) return;
 
     if (!editHWEligibility.eligible || !editHWEligibility.dayType) {
-      setEditHWError('법정공휴일 또는 토요일만 근무일로 등록할 수 있습니다.');
+      setEditHWError('법정공휴일, 토요일 또는 일요일만 근무일로 등록할 수 있습니다.');
       return;
     }
 
@@ -356,21 +357,21 @@ export const MyLeaveHistory: React.FC<Props> = ({
       to: `${TEAM_LEADER.name} 팀장`,
       recipientName: `${TEAM_LEADER.name} 팀장`,
       subject: `[휴일근무 수정] ${activeEmployee.name} ${activeEmployee.role} - ${editHWDate}`,
-      bodyText: `${activeEmployee.name}님이 승인 전 휴일/토요일 근무 내역을 수정했습니다.\n근무일: ${editHWDate} (${editHWEligibility.label})\n내용: ${editHWReason || '-'}`,
-      bodyHtml: `<div style="font-size:13px;color:#334155;line-height:1.6;"><strong>${activeEmployee.name}</strong>님이 승인 전 휴일/토요일 근무 내역을 수정했습니다.<br/>근무일: <strong>${editHWDate} (${editHWEligibility.label})</strong><br/>내용: ${editHWReason || '-'}</div>`,
+      bodyText: `${activeEmployee.name}님이 승인 전 휴일/토·일요일 근무 내역을 수정했습니다.\n근무일: ${editHWDate} (${editHWEligibility.label})\n내용: ${editHWReason || '-'}`,
+      bodyHtml: `<div style="font-size:13px;color:#334155;line-height:1.6;"><strong>${activeEmployee.name}</strong>님이 승인 전 휴일/토·일요일 근무 내역을 수정했습니다.<br/>근무일: <strong>${editHWDate} (${editHWEligibility.label})</strong><br/>내용: ${editHWReason || '-'}</div>`,
       requestId: updated.id,
     });
 
     setEditingHW(null);
     notifyChange();
-    showToast('휴일/토요일 근무 등록 내역이 수정되었습니다.');
+    showToast('휴일/토·일요일 근무 등록 내역이 수정되었습니다.');
   };
 
   const handleDeleteHolidayWork = (recordId: string) => {
-    if (window.confirm('승인 대기 중인 휴일/토요일 근무 등록을 취소(삭제)하시겠습니까?')) {
+    if (window.confirm('승인 대기 중인 휴일/토·일요일 근무 등록을 취소(삭제)하시겠습니까?')) {
       StorageService.deleteHolidayWork(recordId);
       notifyChange();
-      showToast('휴일/토요일 근무 등록이 취소되었습니다.');
+      showToast('휴일/토·일요일 근무 등록이 취소되었습니다.');
     }
   };
 
@@ -654,7 +655,7 @@ export const MyLeaveHistory: React.FC<Props> = ({
                     }`}
                   >
                     <CalendarPlus className="w-3.5 h-3.5" />
-                    <span>휴일/토요일 근무 적립 ({myHolidayWorks.length})</span>
+                    <span>휴일/토·일요일 근무 적립 ({myHolidayWorks.length})</span>
                     {pendingHWCount > 0 && (
                       <span className="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black">
                         대기 {pendingHWCount}
@@ -847,10 +848,10 @@ export const MyLeaveHistory: React.FC<Props> = ({
                     <div className="p-12 text-center text-slate-400">
                       <CalendarPlus className="w-10 h-10 mx-auto text-slate-300 mb-2" />
                       <p className="text-sm font-medium text-slate-600">
-                        등록된 휴일/토요일 근무 내역이 없습니다.
+                        등록된 휴일/토·일요일 근무 내역이 없습니다.
                       </p>
                       <p className="text-xs text-slate-400 mt-1">
-                        [휴일/토요일 근무 등록] 탭에서 근무일을 등록하면 일반 8h + 소진 4h가 적립됩니다.
+                        [휴일/토·일요일 근무 등록] 탭에서 근무일을 등록하면 일반 8h + 소진 4h가 적립됩니다.
                       </p>
                     </div>
                   ) : (
@@ -858,12 +859,7 @@ export const MyLeaveHistory: React.FC<Props> = ({
                       {myHolidayWorks.map((rec) => {
                         const isPending = rec.status === 'PENDING';
                         const isApproved = rec.status === 'APPROVED';
-                        const dayBadge =
-                          rec.dayType === 'HOLIDAY_SATURDAY'
-                            ? `${rec.holidayName || '법정공휴일'} · 토요일`
-                            : rec.dayType === 'HOLIDAY'
-                            ? `${rec.holidayName || '법정공휴일'}`
-                            : '토요일 근무';
+                        const dayBadge = getHolidayWorkDayLabel(rec);
 
                         return (
                           <div
@@ -1121,7 +1117,7 @@ export const MyLeaveHistory: React.FC<Props> = ({
             <div className="bg-emerald-700 px-6 py-4 text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Edit3 className="w-5 h-5" />
-                <h3 className="font-bold text-base">승인 전 휴일/토요일 근무 수정</h3>
+                <h3 className="font-bold text-base">승인 전 휴일/토·일요일 근무 수정</h3>
               </div>
               <button
                 type="button"
@@ -1142,7 +1138,7 @@ export const MyLeaveHistory: React.FC<Props> = ({
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  근무 일자 (법정공휴일 · 토요일)
+                  근무 일자 (법정공휴일 · 토요일 · 일요일)
                 </label>
                 <input
                   type="date"

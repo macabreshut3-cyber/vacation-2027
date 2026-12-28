@@ -89,7 +89,7 @@ export const Header: React.FC<Props> = ({
                 </span>
               </div>
               <p className="text-xs text-slate-400">
-                법정공휴일·토요일 근무 자동 적립(일반 1일+소진 0.5일) · 사용 차감 관리
+                법정공휴일·토·일요일 근무 자동 적립(일반 1일+소진 0.5일) · 사용 차감 관리
               </p>
             </div>
           </div>
@@ -173,7 +173,7 @@ export const Header: React.FC<Props> = ({
             }`}
           >
             <CalendarPlus className="w-3.5 h-3.5" />
-            <span>휴일/토요일 근무 등록</span>
+            <span>휴일/토·일요일 근무 등록</span>
           </button>
 
           <button

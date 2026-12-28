@@ -71,7 +71,7 @@ export const TeamBalanceBoard: React.FC<Props> = ({
             )}
           </div>
           <p className="text-xs text-slate-500">
-            법정공휴일·토요일 근무 승인 시 <strong>일반 대휴 +8h(1일)</strong> ·{' '}
+            법정공휴일·토·일요일 근무 승인 시 <strong>일반 대휴 +8h(1일)</strong> ·{' '}
             <strong>소진 대휴 +4h(0.5일)</strong> 자동 적립, 사용 승인 시 자동 차감됩니다.
           </p>
         </div>
@@ -83,7 +83,7 @@ export const TeamBalanceBoard: React.FC<Props> = ({
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition"
           >
             <CalendarPlus className="w-3.5 h-3.5" />
-            <span>휴일/토요일 근무 등록</span>
+            <span>휴일/토·일요일 근무 등록</span>
           </button>
           <button
             type="button"

@@ -41,9 +41,9 @@ export const LeaveTypeGuideModal: React.FC<Props> = ({ isOpen, onClose }) => {
           <div className="border-2 border-emerald-200 bg-emerald-50/70 rounded-xl p-4 flex items-start gap-3">
             <CalendarPlus className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
             <div className="text-xs text-emerald-950 space-y-1">
-              <p className="font-bold text-sm">법정공휴일 · 토요일 근무 자동 발생 기준</p>
+              <p className="font-bold text-sm">법정공휴일 · 토요일 · 일요일 근무 자동 발생 기준</p>
               <p>
-                개별 담당자가 로그인 후 대한민국 법정공휴일 또는 토요일 근무를 등록하고 팀장 승인을 받으면{' '}
+                개별 담당자가 로그인 후 대한민국 법정공휴일, 토요일 또는 일요일 근무를 등록하고 팀장 승인을 받으면{' '}
                 <strong>일반 대휴 1일(8시간)</strong>과 <strong>소진 대휴 0.5일(4시간)</strong>이 자동 적립됩니다.
               </p>
             </div>
@@ -63,7 +63,7 @@ export const LeaveTypeGuideModal: React.FC<Props> = ({ isOpen, onClose }) => {
                 소진 대휴
               </h3>
               <p className="text-xs text-amber-900 mt-2 leading-relaxed">
-                법정공휴일·토요일 근무 시 <strong>0.5일(4시간)</strong>씩 적립되며, 매년 연말(12/31) 기준 미사용 시 소멸되는 대휴입니다.
+                법정공휴일·토·일요일 근무 시 <strong>0.5일(4시간)</strong>씩 적립되며, 매년 연말(12/31) 기준 미사용 시 소멸되는 대휴입니다.
               </p>
             </div>
 
@@ -80,7 +80,7 @@ export const LeaveTypeGuideModal: React.FC<Props> = ({ isOpen, onClose }) => {
                 일반 대휴
               </h3>
               <p className="text-xs text-indigo-900 mt-2 leading-relaxed">
-                법정공휴일·토요일 근무 시 <strong>1일(8시간)</strong>씩 적립되며, 대체휴무 사용 시 차감 방식으로 누적 관리됩니다.
+                법정공휴일·토·일요일 근무 시 <strong>1일(8시간)</strong>씩 적립되며, 대체휴무 사용 시 차감 방식으로 누적 관리됩니다.
               </p>
             </div>
           </div>

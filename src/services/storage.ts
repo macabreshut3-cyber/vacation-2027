@@ -232,7 +232,7 @@ export class StorageService {
   }
 
   /**
-   * 승인 전(PENDING) 상태인 휴일/토요일 근무 등록 내역 수정
+   * 승인 전(PENDING) 상태인 휴일/주말(토·일) 근무 등록 내역 수정
    */
   static updateHolidayWork(
     recordId: string,
@@ -320,7 +320,7 @@ export class StorageService {
   }
 
   // --- Derived Accumulated Balances (Single Source of Truth) ---
-  // 적립 = 승인된 법정공휴일/토요일 근무 자동 발생분 (일반 8h + 소진 4h)
+  // 적립 = 승인된 법정공휴일/토·일요일 근무 자동 발생분 (일반 8h + 소진 4h)
   // 사용 = 승인된 대체 휴무 사용 신청분
   // 잔여 = 적립 - 사용 (마이너스 허용!)
   static getEmployeeSummary(employeeId: string, year: number = 2026): EmployeeLeaveSummary {

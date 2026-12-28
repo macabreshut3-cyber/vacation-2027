@@ -30,6 +30,7 @@ import { StorageService } from '../services/storage';
 import {
   formatHoursAndDays,
   formatHoursAsDays,
+  getHolidayWorkDayLabel,
   getRequestHourBreakdown,
 } from '../utils/leaveHelpers';
 import {
@@ -205,7 +206,7 @@ export const AdminDashboard: React.FC<Props> = ({
     setReviewHWAction(action);
     setReviewHWComment(
       action === 'APPROVE'
-        ? '휴일/토요일 근무 적립 승인합니다.'
+        ? '휴일/토·일요일 근무 적립 승인합니다.'
         : '근무 내역 확인 필요로 반려합니다.'
     );
   };
@@ -275,7 +276,7 @@ export const AdminDashboard: React.FC<Props> = ({
   const handleCancelHolidayWork = (rec: HolidayWorkRecord) => {
     if (
       window.confirm(
-        `${rec.employeeName}님의 ${rec.workDate} 휴일/토요일 근무 적립(일반 +${rec.generalEarnedHours}h / 소진 +${rec.exhaustEarnedHours}h)을 취소(원복)하시겠습니까?`
+        `${rec.employeeName}님의 ${rec.workDate} 휴일/토·일요일 근무 적립(일반 +${rec.generalEarnedHours}h / 소진 +${rec.exhaustEarnedHours}h)을 취소(원복)하시겠습니까?`
       )
     ) {
       StorageService.cancelHolidayWork(rec.id, `${TEAM_LEADER.name} 팀장`, '관리자에 의한 적립 취소');
@@ -382,7 +383,7 @@ export const AdminDashboard: React.FC<Props> = ({
       w.employeeId,
       w.employeeRole,
       w.workDate,
-      w.holidayName || '토요일',
+      getHolidayWorkDayLabel(w),
       `+${w.generalEarnedHours}`,
       `+${w.exhaustEarnedHours}`,
       w.status === 'APPROVED'
@@ -484,7 +485,7 @@ export const AdminDashboard: React.FC<Props> = ({
               대체 휴무 통합 관리 대시보드
             </h1>
             <p className="text-xs text-indigo-200 mt-0.5">
-              휴일/토요일 근무 적립 승인, 대체 휴무 사용 승인, 마이너스 경고 확인 및 팀원 관리
+              휴일/토·일요일 근무 적립 승인, 대체 휴무 사용 승인, 마이너스 경고 확인 및 팀원 관리
             </p>
           </div>
         </div>
@@ -718,7 +719,7 @@ export const AdminDashboard: React.FC<Props> = ({
                 <CalendarPlus className="w-5 h-5 text-emerald-700" />
                 <div>
                   <h3 className="text-sm font-bold text-emerald-950">
-                    휴일/토요일 근무 적립 승인 대기 ({pendingHolidayWorks.length}건)
+                    휴일/토·일요일 근무 적립 승인 대기 ({pendingHolidayWorks.length}건)
                   </h3>
                   <p className="text-xs text-emerald-800">
                     승인 시 일반 대휴 +8시간(1일) 및 소진 대휴 +4시간(0.5일)이 자동 적립됩니다.
@@ -729,17 +730,12 @@ export const AdminDashboard: React.FC<Props> = ({
 
             {pendingHolidayWorks.length === 0 ? (
               <div className="bg-white rounded-2xl p-8 text-center border border-slate-200 text-xs text-slate-400">
-                대기 중인 휴일/토요일 근무 적립 요청이 없습니다.
+                대기 중인 휴일/토·일요일 근무 적립 요청이 없습니다.
               </div>
             ) : (
               <div className="grid gap-3">
                 {pendingHolidayWorks.map((rec) => {
-                  const dayLabel =
-                    rec.dayType === 'HOLIDAY_SATURDAY'
-                      ? `${rec.holidayName || '법정공휴일'} · 토요일`
-                      : rec.dayType === 'HOLIDAY'
-                      ? `${rec.holidayName || '법정공휴일'}`
-                      : '토요일 근무';
+                  const dayLabel = getHolidayWorkDayLabel(rec);
                   return (
                     <div
                       key={rec.id}
@@ -965,7 +961,7 @@ export const AdminDashboard: React.FC<Props> = ({
                 팀원별 대체휴무 누적 / 소진 / 잔여 현황 ({employees.length}명)
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                적립(승인된 휴일/토요일 근무) - 사용(승인된 대체휴무) = 잔여(마이너스 허용)
+                적립(승인된 휴일/토·일요일 근무) - 사용(승인된 대체휴무) = 잔여(마이너스 허용)
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -1142,7 +1138,7 @@ export const AdminDashboard: React.FC<Props> = ({
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
-                  휴일/토요일 근무 적립 내역 ({filteredHolidayWorks.length})
+                  휴일/토·일요일 근무 적립 내역 ({filteredHolidayWorks.length})
                 </button>
               </div>
 
@@ -1369,7 +1365,7 @@ export const AdminDashboard: React.FC<Props> = ({
             <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
               {filteredHolidayWorks.length === 0 ? (
                 <div className="p-12 text-center text-xs text-slate-400">
-                  일치하는 휴일/토요일 근무 적립 내역이 없습니다.
+                  일치하는 휴일/토·일요일 근무 적립 내역이 없습니다.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
@@ -1401,7 +1397,7 @@ export const AdminDashboard: React.FC<Props> = ({
                             </td>
                             <td className="py-3 px-4">
                               <span className="font-semibold text-emerald-800">
-                                {rec.holidayName || '토요일 근무'}
+                                {getHolidayWorkDayLabel(rec)}
                               </span>
                               <span className="block text-[11px] text-slate-500">
                                 {rec.reason || '-'}
@@ -1580,7 +1576,7 @@ export const AdminDashboard: React.FC<Props> = ({
               }`}
             >
               <h3 className="font-bold text-base">
-                휴일/토요일 근무 적립 {reviewHWAction === 'APPROVE' ? '승인' : '반려'} 확인
+                휴일/토·일요일 근무 적립 {reviewHWAction === 'APPROVE' ? '승인' : '반려'} 확인
               </h3>
               <button
                 type="button"
@@ -1596,8 +1592,7 @@ export const AdminDashboard: React.FC<Props> = ({
                   <strong>{reviewingHW.employeeName}</strong> ({reviewingHW.employeeId})
                 </div>
                 <div>
-                  근무일: <strong>{reviewingHW.workDate}</strong> (
-                  {reviewingHW.holidayName || '토요일'})
+                  근무일: <strong>{reviewingHW.workDate}</strong> ({getHolidayWorkDayLabel(reviewingHW)})
                 </div>
                 <div className="font-bold text-emerald-700">
                   적립 예정: 일반 +{formatHoursAndDays(reviewingHW.generalEarnedHours)} / 소진 +
@@ -1778,7 +1773,7 @@ export const AdminDashboard: React.FC<Props> = ({
                 <p className="font-bold">모든 팀원의 대휴 적립·사용·알림 기록을 0으로 초기화합니다.</p>
                 <ul className="list-disc pl-4 space-y-1 text-rose-800">
                   <li>대체휴무 사용 신청 및 결재 내역 삭제</li>
-                  <li>휴일/토요일 근무 적립 내역 삭제</li>
+                  <li>휴일/토·일요일 근무 적립 내역 삭제</li>
                   <li>마이너스 경고 팝업 및 웹 알림 로그 초기화</li>
                 </ul>
               </div>

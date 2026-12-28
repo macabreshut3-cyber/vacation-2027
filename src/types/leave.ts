@@ -51,8 +51,8 @@ export interface HolidayWorkRecord {
   employeeEmail: string;
   employeeRole: string;
   year: number;
-  workDate: string; // YYYY-MM-DD (법정공휴일 또는 토요일)
-  dayType: 'HOLIDAY' | 'SATURDAY' | 'HOLIDAY_SATURDAY';
+  workDate: string; // YYYY-MM-DD (법정공휴일, 토요일 또는 일요일)
+  dayType: 'HOLIDAY' | 'SATURDAY' | 'SUNDAY' | 'HOLIDAY_SATURDAY' | 'HOLIDAY_SUNDAY';
   holidayName?: string;
   generalEarnedHours: number; // 일반 대휴 자동 발생 (기본 8시간 = 1일)
   exhaustEarnedHours: number; // 소진 대휴 자동 발생 (기본 4시간 = 0.5일)
@@ -68,10 +68,10 @@ export interface HolidayWorkRecord {
 export interface LeaveBalance {
   employeeId: string;
   year: number;
-  // 소진 대휴 (연말 미사용 시 소멸, 법정공휴일/토요일 근무 시 0.5일=4시간 자동 적립)
+  // 소진 대휴 (연말 미사용 시 소멸, 법정공휴일/주말(토·일) 근무 시 0.5일=4시간 자동 적립)
   exhaustGrantedHours: number;
   exhaustUsedHours: number;
-  // 일반 대휴 (법정공휴일/토요일 근무 시 1일=8시간 자동 적립)
+  // 일반 대휴 (법정공휴일/주말(토·일) 근무 시 1일=8시간 자동 적립)
   generalGrantedHours: number;
   generalUsedHours: number;
   // 시간당 예상 정산 단가 (레거시 호환용)

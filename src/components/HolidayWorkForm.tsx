@@ -37,6 +37,7 @@ import { EmailPreviewModal } from './EmailPreviewModal';
 interface Props {
   currentYear: number;
   preselectedEmployeeId?: string;
+  initialDate?: string;
   onSubmitted?: () => void;
   onOpenMyLeaves?: () => void;
   onOpenCalendar?: () => void;
@@ -45,6 +46,7 @@ interface Props {
 export const HolidayWorkForm: React.FC<Props> = ({
   currentYear,
   preselectedEmployeeId,
+  initialDate,
   onSubmitted,
   onOpenMyLeaves,
   onOpenCalendar,
@@ -63,7 +65,7 @@ export const HolidayWorkForm: React.FC<Props> = ({
   const [showChangePwModal, setShowChangePwModal] = useState(false);
 
   // Holiday work inputs
-  const [workDate, setWorkDate] = useState<string>(() => getLocalTodayStr());
+  const [workDate, setWorkDate] = useState<string>(() => initialDate || getLocalTodayStr());
   const [reason, setReason] = useState<string>('');
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [submitSuccess, setSubmitSuccess] = useState<boolean>(false);

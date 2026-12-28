@@ -26,6 +26,7 @@ export default function App() {
 
   const [activeEmployeeId] = useState<string>('1699');
   const [preselectedDate, setPreselectedDate] = useState<string | undefined>(undefined);
+  const [preselectedWorkDate, setPreselectedWorkDate] = useState<string | undefined>(undefined);
 
   // Data counts (including pending holiday work + unack negative balance alerts)
   const allRequests = StorageService.getRequests().filter((r) => r.year === currentYear);
@@ -75,6 +76,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenWorkWithDate = (dateString?: string) => {
+    setPreselectedWorkDate(dateString);
+    setCurrentTab('HOLIDAY_WORK');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleResetData = () => {
     if (window.confirm('기본 초기 상태로 리셋하시겠습니까?')) {
       StorageService.resetToDefault();
@@ -105,14 +112,12 @@ export default function App() {
               key={`calendar-main-${refreshTrigger}`}
               currentYear={currentYear}
               onRequestLeaveClick={handleOpenApplyWithDate}
+              onRegisterWorkClick={handleOpenWorkWithDate}
             />
             <TeamBalanceBoard
               key={`balance-board-${refreshTrigger}`}
               currentYear={currentYear}
-              onOpenHolidayWork={() => {
-                setCurrentTab('HOLIDAY_WORK');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              onOpenHolidayWork={() => handleOpenWorkWithDate()}
               onOpenApply={() => handleOpenApplyWithDate()}
             />
           </div>
@@ -121,9 +126,10 @@ export default function App() {
         {/* HOLIDAY / WEEKEND WORK REGISTRATION */}
         {currentTab === 'HOLIDAY_WORK' && (
           <HolidayWorkForm
-            key={`holiday-work-${refreshTrigger}`}
+            key={`holiday-work-${refreshTrigger}-${preselectedWorkDate || 'default'}`}
             currentYear={currentYear}
             preselectedEmployeeId={activeEmployeeId}
+            initialDate={preselectedWorkDate}
             onSubmitted={handleRefresh}
             onOpenMyLeaves={() => setCurrentTab('MY_LEAVES')}
             onOpenCalendar={() => setCurrentTab('CALENDAR')}
